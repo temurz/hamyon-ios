@@ -5,7 +5,7 @@
 //  Created by Temur Zaitov on 23/11/26.
 //
 
-import UIKit
+import SwiftUI
 
 public enum ColorTokens {
     public static let textPrimary: UIColor = .label
@@ -40,5 +40,11 @@ extension UIColor {
         let blue = CGFloat(hex & 0xFF)/255
 
         self.init(red: red, green: green, blue: blue, alpha: 1)
+    }
+}
+
+public extension UIColor {
+    var swiftUIColor: Color {
+        Color(uiColor: self)
     }
 }
