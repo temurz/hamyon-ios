@@ -33,7 +33,7 @@ struct AmountTextTests {
         ),
         AmountTextCase(
             testDescription: "expense-usd-dark",
-            amount: -12345,
+            amount: 12345,
             currencyCode: "USD",
             style: .expense,
             typography: .body,

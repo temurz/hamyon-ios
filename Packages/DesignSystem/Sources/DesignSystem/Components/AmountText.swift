@@ -33,13 +33,27 @@ public struct AmountText: View {
         }
     }
 
+    private var displayValue: Decimal {
+        return switch style {
+        case .income:
+            abs(value)
+        case .expense:
+            -abs(value)
+        case .neutral:
+            value
+        }
+    }
+
     private var format: Decimal.FormatStyle.Currency {
         let base: Decimal.FormatStyle.Currency = .currency(code: currencyCode)
-        return currencyCode == "UZS" ? base.precision(.fractionLength(0)) : base
+        let format = currencyCode == "UZS" ? base.precision(.fractionLength(0)) : base
+        return style == .income
+        ? format.sign(strategy: .always())
+        : format
     }
 
     public var body: some View {
-        Text(value, format: format)
+        Text(displayValue, format: format)
             .monospacedDigit()
             .lineLimit(1)
             .minimumScaleFactor(0.5)
@@ -50,7 +64,7 @@ public struct AmountText: View {
 
 #Preview {
     VStack {
-        AmountText(value: 100000, currencyCode: "UZS", style: .income)
+        AmountText(value: 100000, currencyCode: "UZS", style: .expense)
     }
     .environment(\.locale, Locale(identifier: "uz"))
 }
