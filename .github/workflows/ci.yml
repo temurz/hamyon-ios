@@ -17,7 +17,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - run: swiftlint lint --strict
-    package-tests:
+    tests:
         runs-on:
             xcode-27
         env:
@@ -35,4 +35,6 @@ jobs:
               if: ${{ !cancelled() }}
             - run: xcodebuild test -scheme Features -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
               working-directory: Packages/Features
+              if: ${{ !cancelled() }}
+            - run: xcodebuild test -scheme Hamyon -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -only-testing:HamyonTests
               if: ${{ !cancelled() }}
