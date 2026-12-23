@@ -9,6 +9,9 @@ import DesignSystem
 import SwiftUI
 
 struct ComponentCatalogView: View {
+
+    @State private var isEnabled = true
+
     var body: some View {
         List {
             Section("Colors") {
@@ -27,7 +30,56 @@ struct ComponentCatalogView: View {
                         .font(token.font)
                 }
             }
+            Section("Buttons") {
+                Button("Save") {}
+                    .buttonStyle(.primary)
+                    .disabled(!isEnabled)
+                PrimaryUIKitButton(
+                    text: "Save"
+                )
+                .disabled(!isEnabled)
+                .frame(minHeight: 44)
+                Toggle("isEnabled", isOn: $isEnabled)
+            }
+            .listRowSeparator(.hidden)
+            Section("Card") {
+                Text("Some important text")
+                    .card()
+            }
+            Section("Amounts") {
+                AmountText(value: 10_000, currencyCode: "UZS", style: .expense)
+                AmountText(value: 1_000, currencyCode: "USD", style: .income)
+                AmountText(value: 1_000_000, currencyCode: "UZS", style: .neutral)
+            }
+
+            Section("Transactions") {
+                TransactionRow(
+                    model: .init(
+                        iconName: "house",
+                        categoryName: "Home",
+                        amount: 27_000,
+                        currencyCode: "UZS",
+                        amountStyle: .expense)
+                )
+                TransactionRow(
+                    model: .init(
+                        iconName: "car",
+                        categoryName: "Taxi and public transport for the whole family",
+                        amount: 35_000,
+                        currencyCode: "UZS",
+                        amountStyle: .expense)
+                )
+                TransactionRow(
+                    model: .init(
+                        iconName: "building",
+                        categoryName: "Income",
+                        amount: 1_000_000,
+                        currencyCode: "UZS",
+                        amountStyle: .income)
+                )
+            }
         }
+        .listStyle(.plain)
     }
 
     private var colorSamples: [ColorSample] {
@@ -45,11 +97,30 @@ struct ComponentCatalogView: View {
     }
 }
 
-#Preview {
+#Preview("Light", traits: .fixedLayout(width: 402, height: 1850)) {
     ComponentCatalogView()
+        .environment(\.locale, Locale(identifier: "uz_UZ"))
+}
+
+#Preview("Dark", traits: .fixedLayout(width: 402, height: 1850)) {
+    ComponentCatalogView()
+        .environment(\.locale, Locale(identifier: "uz_UZ"))
+        .preferredColorScheme(.dark)
 }
 
 private struct ColorSample {
     let name: String
     let color: UIColor
+}
+
+private struct PrimaryUIKitButton: UIViewRepresentable {
+    let text: String
+
+    func makeUIView(context: Context) -> UIButton {
+        return UIButton.primary(title: text)
+    }
+
+    func updateUIView(_ button: UIButton, context: Context) {
+        button.configuration?.title = text
+    }
 }
