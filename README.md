@@ -45,7 +45,7 @@ cd Packages/Domain && swift test
 ```
 DesignSystem and Features are tested with:
 ```bash 
-cd Packages/DesignSystem && xcodebuild test -scheme DesignSystem -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+cd Packages/DesignSystem && xcodebuild test -scheme DesignSystem-Package -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
 ```bash

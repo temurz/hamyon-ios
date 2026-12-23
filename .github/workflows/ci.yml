@@ -30,7 +30,7 @@ jobs:
               if: ${{ !cancelled() }}
             - run: swift test --package-path Packages/DataLayer
               if: ${{ !cancelled() }}
-            - run: xcodebuild test -scheme DesignSystem -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
+            - run: xcodebuild test -scheme DesignSystem-Package -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
               working-directory: Packages/DesignSystem
               if: ${{ !cancelled() }}
             - run: xcodebuild test -scheme Features -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
