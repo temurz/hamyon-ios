@@ -14,14 +14,14 @@ public extension UIButton {
         config.title = title
         config.cornerStyle = .fixed
         config.background.cornerRadius = Radius.medium
-        
+
         button.configuration = config
-        
+
         button.configurationUpdateHandler = { button in
             var config = button.configuration
             let backgroundColor = button.isEnabled ? ColorTokens.accent : ColorTokens.backgroundSecondary
             let foregroundColor = button.isEnabled ? ColorTokens.textOnAccent : ColorTokens.textSecondary
-            
+
             config?.background.backgroundColor = backgroundColor
             config?.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
                 var updated = attributes
