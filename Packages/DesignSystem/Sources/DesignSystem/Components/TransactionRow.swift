@@ -35,6 +35,7 @@ public struct TransactionRow: View {
     let model: Model
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @ScaledMetric private var iconWidth: CGFloat = 24
 
     private var layout: AnyLayout {
         isVertical
@@ -53,6 +54,7 @@ public struct TransactionRow: View {
             HStack(alignment: .center) {
                 Image(systemName: model.iconName)
                     .accessibilityHidden(true)
+                    .frame(width: iconWidth)
                 Text(model.categoryName)
                     .font(TypographyToken.body.font)
             }
