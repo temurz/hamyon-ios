@@ -8,10 +8,10 @@ on:
 jobs:
     lint:
         runs-on:
-            xcode-27
+            ubuntu-latest
+        container: ghcr.io/realm/swiftlint:0.65.1
         steps:
             - uses: actions/checkout@v7
-            - run: brew install swiftlint
             - run: swiftlint lint --strict
     package-tests:
         runs-on:
