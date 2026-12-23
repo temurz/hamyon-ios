@@ -17,6 +17,11 @@ end
 ```
 Domain layer does not depend on any other layers, because it owns the abstraction, the repository protocol, and DataLayer implements it. Domain declares no dependencies, so SPM won't let it import other modules and SwiftLint prevents importing system frameworks such as UIKit, SwiftUI, CoreData etc.
 
+## Design system
+Component catalog in light and dark mode:
+
+<img src="docs/images/catalog-light.png" width="250"> <img src="docs/images/catalog-dark.png" width="250">
+
 ## Tech stack
 Swift 6, SPM, Swift Testing, SwiftLint
 
@@ -44,19 +49,20 @@ cd Packages/DesignSystem && xcodebuild test -scheme DesignSystem -destination 'p
 ```
 
 ```bash
-cd Packages/DesignSystem && xcodebuild test -scheme Features -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+cd Packages/Features && xcodebuild test -scheme Features -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
 Linter: swiftlint
 ## Roadmap
 
-- [ ] **Stage 0: Setup.** SPM modules, Git workflow, SwiftLint
-- [ ] **Stage 1: Design system.** Tokens, components, snapshot tests
-- [ ] **Stage 2: Domain.** Clean Architecture, unit tests, TDD
-- [ ] **Stage 3: Persistence.** Core Data, concurrency, migrations
-- [ ] **Stage 4: Screens.** UIKit + SwiftUI, MVVM, Coordinators
-- [ ] **Stage 5: Networking.** async/await, error handling, caching, Combine
-- [ ] **Stage 6: Testing & quality.** UI tests, accessibility
-- [ ] **Stage 7: CI/CD.** GitHub Actions, Fastlane, TestFlight
-- [ ] **Stage 8: Extras.** Face ID, widget, charts, profiling
+- [x] **Stage 0: Setup.** SPM modules, Git workflow, SwiftLint
+- [x] **Stage 1: Design system.** Tokens, components, snapshot tests
+- [ ] **Stage 2: CI.** GitHub Actions: lint and tests on every pull request
+- [ ] **Stage 3: Domain.** Clean Architecture, unit tests, TDD
+- [ ] **Stage 4: Data & security.** Core Data, concurrency, migrations, Keychain, data protection
+- [ ] **Stage 5: Screens.** UIKit + SwiftUI, MVVM, Coordinators
+- [ ] **Stage 6: Networking.** async/await, error handling, caching, Combine
+- [ ] **Stage 7: Testing & quality.** UI tests, code coverage, accessibility
+- [ ] **Stage 8: Release.** Fastlane, TestFlight
+- [ ] **Stage 9: Extras.** Face ID, widget, charts, profiling
 

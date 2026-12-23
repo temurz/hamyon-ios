@@ -15,7 +15,14 @@ let package = Package(
         .library(
             name: "DesignSystem",
             targets: ["DesignSystem"]
+        ),
+        .library(
+            name: "DesignSystemCatalog",
+            targets: ["DesignSystemCatalog"]
         )
+    ],
+    dependencies: [
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.19.7")
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -24,9 +31,19 @@ let package = Package(
             name: "DesignSystem",
             swiftSettings: swiftSettings,
         ),
+        .target(
+            name: "DesignSystemCatalog",
+            dependencies: [
+                "DesignSystem"
+            ],
+            swiftSettings: swiftSettings,
+        ),
         .testTarget(
             name: "DesignSystemTests",
-            dependencies: ["DesignSystem"],
+            dependencies: [
+                "DesignSystem",
+                .product(name: "SnapshotTesting", package: "swift-snapshot-testing")
+            ],
             swiftSettings: swiftSettings,
         )
     ]
