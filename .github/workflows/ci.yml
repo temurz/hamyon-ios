@@ -23,4 +23,6 @@ jobs:
             - run: xcodebuild -version
             - run: swift test --package-path Packages/Domain
             - run: swift test --package-path Packages/Core
+              if: ${{ !cancelled() }}
             - run: swift test --package-path Packages/DataLayer
+              if: ${{ !cancelled() }}
