@@ -15,6 +15,10 @@ let package = Package(
         .library(
             name: "DesignSystem",
             targets: ["DesignSystem"]
+        ),
+        .library(
+            name: "DesignSystemCatalog",
+            targets: ["DesignSystemCatalog"]
         )
     ],
     dependencies: [
@@ -25,6 +29,13 @@ let package = Package(
         // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "DesignSystem",
+            swiftSettings: swiftSettings,
+        ),
+        .target(
+            name: "DesignSystemCatalog",
+            dependencies: [
+                "DesignSystem"
+            ],
             swiftSettings: swiftSettings,
         ),
         .testTarget(
