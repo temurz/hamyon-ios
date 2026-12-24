@@ -1,5 +1,6 @@
 # Hamyon
 [![CI](https://github.com/temurz/hamyon-ios/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/temurz/hamyon-ios/actions/workflows/ci.yml)
+
 An iOS app for tracking income and expenses.
 ## Goal
 A learning project to practice senior-level iOS engineering: modular architecture, Swift 6 concurrency and testing.
