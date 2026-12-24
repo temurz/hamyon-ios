@@ -25,6 +25,10 @@ jobs:
         steps:
             - uses: actions/checkout@v7
             - run: xcodebuild -version
+            - name: Boot simulator
+              run: |
+                UDID=$(xcrun simctl list devices 'iOS 27.2' | grep -m1 'iPhone 18 Pro (' | grep -oE '[0-9A-F-]{36}')
+                xcrun simctl boot "$UDID"
             - run: swift test --package-path Packages/Domain
             - run: swift test --package-path Packages/Core
               if: ${{ !cancelled() }}
