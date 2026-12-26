@@ -1,0 +1,50 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches: [main]
+        
+concurrency:
+    group: ci-${{ github.ref }}
+    cancel-in-progress: true
+    
+jobs:
+    lint:
+        runs-on:
+            ubuntu-latest
+        container: ghcr.io/realm/swiftlint:0.65.1
+        steps:
+            - uses: actions/checkout@v7
+            - run: swiftlint lint --strict
+    tests:
+        runs-on:
+            xcode-27
+        env:
+            DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/cache@v6
+              with:
+                path: ~/Library/Caches/org.swift.swiftpm
+                key: spm-${{ hashFiles('**/Package.resolved') }}
+                restore-keys: spm-
+            - run: xcodebuild -version
+            - run: swift test --package-path Packages/Domain
+            - run: swift test --package-path Packages/Core
+              if: ${{ !cancelled() }}
+            - run: swift test --package-path Packages/DataLayer
+              if: ${{ !cancelled() }}
+            - name: Boot simulator
+              run: |
+                UDID=$(xcrun simctl list devices 'iOS 27.2' | grep 'iPhone 18 Pro (' | grep -oE '[0-9A-F-]{36}')
+                xcrun simctl bootstatus "$UDID" -b
+              if: ${{ !cancelled() }}
+            - run: xcodebuild test -scheme DesignSystem-Package -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
+              working-directory: Packages/DesignSystem
+              if: ${{ !cancelled() }}
+            - run: xcodebuild test -scheme Features -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
+              working-directory: Packages/Features
+              if: ${{ !cancelled() }}
+            - run: xcodebuild test -scheme Hamyon -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2' -only-testing:HamyonTests
+              if: ${{ !cancelled() }}

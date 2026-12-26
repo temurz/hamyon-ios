@@ -1,4 +1,6 @@
 # Hamyon
+[![CI](https://github.com/temurz/hamyon-ios/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/temurz/hamyon-ios/actions/workflows/ci.yml)
+
 An iOS app for tracking income and expenses.
 ## Goal
 A learning project to practice senior-level iOS engineering: modular architecture, Swift 6 concurrency and testing.
@@ -23,7 +25,7 @@ Component catalog in light and dark mode:
 <img src="docs/images/catalog-light.png" width="250"> <img src="docs/images/catalog-dark.png" width="250">
 
 ## Tech stack
-Swift 6, SPM, Swift Testing, SwiftLint
+Swift 6, SPM, Swift Testing, SwiftLint, GitHub Actions.
 
 ## Requirements
 Xcode 27.2+, iOS 17+
@@ -45,7 +47,7 @@ cd Packages/Domain && swift test
 ```
 DesignSystem and Features are tested with:
 ```bash 
-cd Packages/DesignSystem && xcodebuild test -scheme DesignSystem -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
+cd Packages/DesignSystem && xcodebuild test -scheme DesignSystem-Package -destination 'platform=iOS Simulator,name=iPhone 18 Pro'
 ```
 
 ```bash
@@ -57,7 +59,7 @@ Linter: swiftlint
 
 - [x] **Stage 0: Setup.** SPM modules, Git workflow, SwiftLint
 - [x] **Stage 1: Design system.** Tokens, components, snapshot tests
-- [ ] **Stage 2: CI.** GitHub Actions: lint and tests on every pull request
+- [x] **Stage 2: CI.** GitHub Actions: lint and tests on every pull request
 - [ ] **Stage 3: Domain.** Clean Architecture, unit tests, TDD
 - [ ] **Stage 4: Data & security.** Core Data, concurrency, migrations, Keychain, data protection
 - [ ] **Stage 5: Screens.** UIKit + SwiftUI, MVVM, Coordinators
